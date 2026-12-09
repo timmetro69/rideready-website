@@ -837,7 +837,10 @@ section h2 {
 
 .footer-links {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 28px;
+    width: 100%;
     font-size: 0.875rem;
     color: var(--text-secondary);
 }
@@ -955,6 +958,12 @@ section h2 {
 }
 
 /* ---- Responsive ---- */
+
+@media (max-width: 1040px) {
+    .nav-links {
+        gap: 12px;
+    }
+}
 
 @media (max-width: 900px) {
     .features-grid {

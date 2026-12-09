@@ -13,7 +13,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy: RideReady</title>
-    <meta name="description" content="RideReady privacy policy. No personal information is collected. Location is used on-device only, and only if you enable the optional Return to Ready feature. Anonymous analytics and crash data help improve the app.">
+    <meta name="description" content="RideReady privacy policy. No personal information is collected. Return to Ready saves a ride's start point on your device. RideReady does not record your route, and the developer never receives your location.">
     <meta property="og:title" content="Privacy Policy: RideReady">
     <meta property="og:description" content="RideReady collects only anonymous analytics and crash reports. No personal data is ever collected or shared.">
     <meta property="og:image" content="https://ridereadycycling.com/images/app-icon.png">
@@ -42,6 +42,7 @@
                 <a href="guides/">Guides</a>
                 <a href="faq.html">FAQ</a>
                 <a href="privacy.html">Privacy</a>
+                <a href="support.html">Support</a>
                 <a href="https://apps.apple.com/us/app/rideready-cycling-ride-prep/id6760448667" class="btn-appstore-nav" aria-label="Download on the App Store" data-cta-type="app_store" data-cta-location="nav">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
                     App Store
@@ -58,10 +59,10 @@
         <div class="privacy-content">
             <p class="section-tag">Privacy</p>
             <h1>Privacy Policy</h1>
-            <p class="privacy-updated">Last updated: October 8, 2026</p>
+            <p class="privacy-updated">Last updated: December 9, 2026</p>
 
             <h2>The Short Version</h2>
-            <p>RideReady does not collect any personal information. Your ride templates, gear library, checklists, and history belong entirely to you. The app uses Firebase Analytics and Firebase Crashlytics to collect anonymous, non-identifiable usage and crash data solely to improve app quality. Version 2.0 adds one optional, on-device use of location, described in the Location section below: it is never collected, stored as a route, or sent to us.</p>
+            <p>RideReady does not collect any personal information. Your ride templates, gear library, checklists, and history belong entirely to you. The app uses Firebase Analytics and Firebase Crashlytics to collect anonymous, non-identifiable usage and crash data solely to improve app quality. Version 2.0 adds one optional use of location, described in the Location section below. When Return to Ready is on and a ride is armed, RideReady saves the coordinates of that ride's start point on your device so it can detect when you leave and return, even if the app is closed. If iCloud sync is on, the start point syncs to your personal iCloud account along with your other app data. RideReady does not record your route or track, and the developer never receives your location.</p>
 
             <hr class="privacy-divider">
 
@@ -69,7 +70,7 @@
             <p>All data you create in RideReady, including ride templates, checklist items, categories, gear items in your Item Library (including any item photos you add), post-ride Wrap Up actions, and ride history, is stored in one of two places:</p>
             <ul>
                 <li>Locally on your device</li>
-                <li>In your personal, private iCloud account (if you choose to enable iCloud sync)</li>
+                <li>In your personal, private iCloud account (iCloud sync is on by default when signed in to iCloud and can be turned off for this device in Settings)</li>
             </ul>
             <p>The developer has no ability to access, view, or retrieve any data stored on your device or in your iCloud account. Your data is yours alone.</p>
 
@@ -87,19 +88,23 @@
             <h2>Location and Return to Ready</h2>
             <p>Return to Ready is an optional RideReady Pro feature. It is <strong>off by default</strong> and does nothing unless you turn it on in Settings and grant iOS location permission.</p>
             <p>When it is on, RideReady uses your location while a ride is armed to monitor a small region around the point where the ride started (200 meters by default, adjustable in Settings). When the app detects that you have left that region and later returned to it, after a minimum time away (15 minutes by default), it suggests opening Wrap Up.</p>
+            <p>When Return to Ready is on and a ride is armed, RideReady saves the coordinates of that ride's start point on your device so it can detect when you leave and return, even if the app is closed. If iCloud sync is on, the start point syncs to your personal iCloud account along with your other app data. RideReady does not record your route or track, and the developer never receives your location.</p>
+            <p>To send the return reminder when your phone is locked or the app isn't open, RideReady asks for 'Always' location access after you grant 'While Using'. RideReady does not use continuous background GPS. It uses iOS region monitoring around the start point.</p>
             <ul>
                 <li>Location processing happens <strong>on your device</strong>, using iOS region monitoring.</li>
-                <li>RideReady <strong>does not record your route</strong>, does not store your coordinates, and does not transmit location data to the developer or any third party.</li>
                 <li>Analytics events for this feature record only that events occurred (for example, that a return prompt was shown or acted on). They contain <strong>no coordinates and no location data</strong>.</li>
                 <li>You can turn Return to Ready off at any time in RideReady Settings, or revoke location permission in iOS Settings. The rest of the app works fully without location access.</li>
             </ul>
             <p>If you never enable Return to Ready, RideReady does not request or use location at all.</p>
 
+            <h2>App Store Privacy Label</h2>
+            <p>The App Store privacy label lists Precise Location (App Functionality), Usage Data (Product Interaction), Identifiers (Device ID), and Diagnostics (Crash Data). None of these are linked to your identity or used for tracking.</p>
+
             <h2>What We Do Not Collect</h2>
             <p>RideReady never collects:</p>
             <ul>
                 <li>Your name, email address, or any contact information</li>
-                <li>Your routes, ride tracks, or coordinates. RideReady does not record where you ride, and location is never collected or stored (see Location and Return to Ready above)</li>
+                <li>Your route or track. RideReady does not record your route or track, and the developer never receives your location. When Return to Ready is on, only that ride's start point is saved, as described under Location and Return to Ready above</li>
                 <li>Health or fitness data</li>
                 <li>The content of your ride templates or checklists</li>
                 <li>Any information that can identify you personally</li>
@@ -109,8 +114,8 @@
             <p>RideReady does not require you to create an account, provide an email address, or sign in with any service. The app works fully without any form of registration or identification.</p>
 
             <h2>iCloud Sync</h2>
-            <p>If you enable iCloud sync, your data is stored in your personal iCloud account using Apple's CloudKit framework. This sync happens directly between your devices through Apple's infrastructure. The developer does not operate any servers and has no access to your iCloud data.</p>
-            <p>You can disable iCloud sync at any time in the app's settings. When disabled, all data is stored locally on your device only.</p>
+            <p>iCloud sync is on by default when signed in to iCloud and can be turned off for this device in Settings. Your data is stored in your personal iCloud account using Apple's CloudKit framework. This sync happens directly between your devices through Apple's infrastructure. The developer does not operate any servers and has no access to your iCloud data.</p>
+            <p>When iCloud sync is turned off for this device, all data is stored locally on your device only.</p>
 
             <h2>In-App Purchases</h2>
             <p>RideReady Pro is available as an in-app purchase through Apple's App Store. All purchase transactions are handled entirely by Apple. The developer does not receive or store any payment information, billing details, or financial data.</p>
@@ -142,6 +147,8 @@
                 <a href="guides/">Guides</a>
                 <a href="faq.html">FAQ</a>
                 <a href="privacy.html">Privacy Policy</a>
+                <a href="support.html">Support</a>
+                <a href="mailto:support@ridereadycycling.com">support@ridereadycycling.com</a>
                 <a href="https://www.instagram.com/ridereadycycling" data-cta-type="social" data-cta-location="footer">Instagram</a>
                 <a href="https://apps.apple.com/us/app/rideready-cycling-ride-prep/id6760448667" data-cta-type="app_store" data-cta-location="footer">App Store</a>
             </div>
