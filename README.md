@@ -5,7 +5,7 @@
 <h1 align="center">RideReady Website</h1>
 
 <p align="center">
-  Marketing website for <strong>RideReady</strong> — the iOS app that helps cyclists never forget gear before a ride.
+  Marketing website for <strong>RideReady</strong> — the iPhone app for the whole ride, before and after. Version 2.0 is coming soon.
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@ This is the public-facing marketing website for the RideReady iOS app. It's a st
 | Page | Description |
 |------|-------------|
 | `index.html` | Landing page with features, screenshots, and download CTA |
-| `privacy.html` | Privacy policy — RideReady collects zero user data |
+| `privacy.html` | Privacy policy. Ride data stays on device or in the rider's iCloud. Anonymous analytics and crash reports are collected. Return to Ready can save a ride start point on device. |
 
 ### Tech
 

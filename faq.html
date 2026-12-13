@@ -13,18 +13,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FAQ: RideReady</title>
-    <meta name="description" content="Frequently asked questions about RideReady, the iPhone app for cycling ride prep.">
+    <meta name="description" content="FAQ for RideReady: offline use, iCloud sync, the 3-Item free tier, Wrap Up, and Pro-only Return to Ready. Version 2.0 is coming soon and requires iOS 27.">
     <meta property="og:title" content="FAQ: RideReady">
-    <meta property="og:description" content="Answers to common questions about RideReady, including offline use, iCloud sync, pricing, and privacy.">
+    <meta property="og:description" content="Answers about RideReady pricing, iCloud sync, Wrap Up, and Return to Ready. Version 2.0 is coming soon and requires iOS 27.">
     <meta property="og:image" content="https://ridereadycycling.com/images/app-icon.png">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ridereadycycling.com/faq.html">
     <link rel="canonical" href="https://ridereadycycling.com/faq.html">
     <link rel="icon" type="image/png" href="images/favicon-180.png">
     <link rel="apple-touch-icon" href="images/favicon-180.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <script type="application/ld+json">
     {
@@ -36,7 +34,7 @@
           "name": "Is RideReady just another checklist app?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. RideReady is built specifically for cycling ride prep and wrap up. Instead of rebuilding the same list before every ride, you create reusable setups for the way you actually ride: road, gravel, trainer, race day, travel, or a quick spin from home. After the ride, Wrap Up turns the gear you used into a short care list."
+            "text": "No. RideReady is built specifically for cycling ride prep and wrap up. Instead of rebuilding the same list before every ride, you create reusable setups for the way you actually ride: road, gravel, trainer, race day, travel, or a quick spin from home. After the ride, Wrap Up turns the Item Library gear you checked off into a short care list."
           }
         },
         {
@@ -44,7 +42,7 @@
           "name": "Why not just use Notes or Reminders?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because ride prep is more than a list. RideReady helps you move through your setup quickly, see your progress as you go, and reuse different setups for different kinds of rides. Notes can store gear ideas. RideReady is built for the pre-ride routine itself."
+            "text": "A list is not enough for a ride. RideReady helps you get ready, see your progress, and reuse setups for different rides. After the ride, Wrap Up builds a care list from the Item Library gear you checked off, so the next ride starts ready. Notes can store gear ideas."
           }
         },
         {
@@ -68,7 +66,7 @@
           "name": "Does RideReady sync across devices?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, if you enable iCloud sync. Your data syncs privately through your own iCloud account."
+            "text": "Yes. iCloud sync is on when you are signed in to iCloud. Your data syncs privately through your own iCloud account, and you can turn sync off for this device in Settings."
           }
         },
         {
@@ -100,7 +98,7 @@
           "name": "Does RideReady collect personal data?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No personal data is collected. Your ride templates, gear items, checklist items, and ride history stay on your device or in your private iCloud account if sync is enabled. When Return to Ready is on and a ride is armed, RideReady saves the coordinates of that ride's start point on your device so it can detect when you leave and return, even if the app is closed. If iCloud sync is on, the start point syncs to your personal iCloud account along with your other app data. RideReady does not record your route or track, and the developer never receives your location. RideReady does use anonymous analytics and crash reporting to improve app quality."
+            "text": "No personal data is collected. Your ride setups, gear items, checklist items, and ride history stay on your device, and in your private iCloud account when sync is on. Sync is on when you are signed in to iCloud, and you can turn it off for this device. When Return to Ready is on and you start a ride, RideReady saves that ride's start point on your device. A prompt when the phone is locked or the app is closed needs Always location. If iCloud sync is on, the start point syncs to your personal iCloud account along with your other app data. RideReady does not record your route, and the developer never receives your location. RideReady does use anonymous analytics and crash reporting to improve app quality."
           }
         },
         {
@@ -108,7 +106,7 @@
           "name": "What is Wrap Up?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Wrap Up is RideReady's post-ride care list. When a ride ends, it is built from the gear you actually used and covers what to charge, clean, dry, store, or inspect, so everything is ready for the next ride. Anything left unfinished is surfaced again at your next pre-ride prep."
+            "text": "Wrap Up is RideReady's post-ride care list. When a ride ends, it is built from the Item Library gear you checked off, and it includes only the care those items need: charge, clean, dry, store, or inspect. A checklist line that is not in the Item Library does not appear. Anything left unfinished shows on that ride setup the next time you open it, above the checklist."
           }
         },
         {
@@ -132,7 +130,7 @@
           "name": "Does RideReady track my location?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Only if you turn on Return to Ready, an optional Pro feature that is off by default. When Return to Ready is on and a ride is armed, RideReady saves the coordinates of that ride's start point on your device so it can detect when you leave and return, even if the app is closed. If iCloud sync is on, the start point syncs to your personal iCloud account along with your other app data. RideReady does not record your route or track, and the developer never receives your location. You can turn it off at any time. Nothing else in the app uses location."
+            "text": "Only if you turn on Return to Ready, an optional Pro feature that is off by default. When it is on and you start a ride, RideReady saves that ride's start point on your device so it can tell when you leave and come back. A prompt while the app is open needs While Using location. A prompt when the phone is locked or the app is closed needs Always location. If iCloud sync is on, the start point syncs to your personal iCloud account with your other app data. RideReady does not record your route, and the developer never receives your location. You can turn it off at any time. Nothing else in the app uses location."
           }
         }
       ]
@@ -145,11 +143,12 @@
     <nav class="nav" id="nav">
         <div class="nav-inner">
             <a href="index.html" class="nav-logo">
-                <img src="images/app-icon.png" alt="RideReady icon" width="36" height="36">
+                <img src="images/app-icon-80.webp" srcset="images/app-icon-72.webp 72w, images/app-icon-80.webp 80w" sizes="36px" alt="RideReady icon" width="36" height="36">
                 <span>RideReady</span>
             </a>
             <div class="nav-links">
                 <a href="index.html#features">Features</a>
+                <a href="index.html#pro">Pricing</a>
                 <a href="index.html#screenshots">Screenshots</a>
                 <a href="guides/">Guides</a>
                 <a href="faq.html">FAQ</a>
@@ -171,17 +170,18 @@
         <div class="faq-content">
             <p class="section-tag">FAQ</p>
             <h1>Frequently Asked Questions</h1>
+            <p class="coming-note">RideReady 2.0 coming soon. Item Library, Wrap Up, Return to Ready, and iPhone Duo. Requires iOS 27.</p>
             <p class="faq-intro">Answers to the practical stuff: what RideReady does, who it is for, how sync works, what Wrap Up and Return to Ready do, and what the free versus Pro versions include.</p>
 
             <div class="faq-list">
                 <section class="faq-item">
                     <h2>Is RideReady just another checklist app?</h2>
-                    <p>No. RideReady is built specifically for <strong>cycling ride prep and wrap up</strong>. Instead of rebuilding the same list before every ride, you create reusable setups for the way you actually ride: road, gravel, trainer, race day, travel, or a quick spin from home. After the ride, <strong>Wrap Up</strong> turns the gear you used into a short care list.</p>
+                    <p>No. RideReady is built specifically for <strong>cycling ride prep and wrap up</strong>. Instead of rebuilding the same list before every ride, you create reusable setups for the way you actually ride: road, gravel, trainer, race day, travel, or a quick spin from home. After the ride, <strong>Wrap Up</strong> turns the Item Library gear you checked off into a short care list.</p>
                 </section>
 
                 <section class="faq-item">
                     <h2>Why not just use Notes or Reminders?</h2>
-                    <p>Because ride prep is more than a list. RideReady helps you move through your setup quickly, see your progress as you go, and reuse different setups for different kinds of rides. Notes can store gear ideas. RideReady is built for the pre-ride routine itself.</p>
+                    <p>A list is not enough for a ride. RideReady helps you get ready, see your progress, and reuse setups for different rides. After the ride, <strong>Wrap Up</strong> builds a care list from the Item Library gear you checked off, so the next ride starts ready. Notes can store gear ideas.</p>
                 </section>
 
                 <section class="faq-item">
@@ -196,7 +196,7 @@
 
                 <section class="faq-item" id="sync">
                     <h2>Does RideReady sync across devices?</h2>
-                    <p>Yes, if you enable <strong>iCloud sync</strong>. Your data syncs privately through your own iCloud account.</p>
+                    <p>Yes. <strong>iCloud sync is on</strong> when you are signed in to iCloud. Your data syncs privately through your own iCloud account, and you can turn sync off for this device in Settings.</p>
                 </section>
 
                 <section class="faq-item" id="account">
@@ -217,7 +217,7 @@
 
                 <section class="faq-item">
                     <h2>What is Wrap Up?</h2>
-                    <p>Wrap Up is RideReady's <strong>post-ride care list</strong>. When a ride ends, it is built from the gear you actually used and covers what to charge, clean, dry, store, or inspect, so everything is ready for the next ride. Anything left unfinished is surfaced again at your next pre-ride prep.</p>
+                    <p>Wrap Up is RideReady's <strong>post-ride care list</strong>. When a ride ends, it is built from the Item Library gear you checked off, and it includes only the care those items need: charge, clean, dry, store, or inspect. A checklist line that is not in the Item Library does not appear. Anything left unfinished shows on that ride setup the next time you open it, above the checklist.</p>
                 </section>
 
                 <section class="faq-item">
@@ -232,12 +232,12 @@
 
                 <section class="faq-item" id="location">
                     <h2>Does RideReady track my location?</h2>
-                    <p>Only if you turn on <strong>Return to Ready</strong>, an optional Pro feature that is <strong>off by default</strong>. When Return to Ready is on and a ride is armed, RideReady saves the coordinates of that ride's start point on your device so it can detect when you leave and return, even if the app is closed. If iCloud sync is on, the start point syncs to your personal iCloud account along with your other app data. RideReady does not record your route or track, and the developer never receives your location. You can turn it off at any time. Nothing else in the app uses location.</p>
+                    <p>Only if you turn on <strong>Return to Ready</strong>, an optional Pro feature that is <strong>off by default</strong>. When it is on and you start a ride, RideReady saves that ride's start point on your device so it can tell when you leave and come back. A prompt while the app is open needs While Using location. A prompt when the phone is locked or the app is closed needs Always location. If iCloud sync is on, the start point syncs to your personal iCloud account with your other app data. RideReady does not record your route, and the developer never receives your location. You can turn it off at any time. Nothing else in the app uses location.</p>
                 </section>
 
                 <section class="faq-item" id="data">
                     <h2>Does RideReady collect personal data?</h2>
-                    <p>No personal data is collected. Your ride templates, gear items, checklist items, and ride history stay on your device or in your private iCloud account if sync is enabled. When Return to Ready is on and a ride is armed, RideReady saves the coordinates of that ride's start point on your device so it can detect when you leave and return, even if the app is closed. If iCloud sync is on, the start point syncs to your personal iCloud account along with your other app data. RideReady does not record your route or track, and the developer never receives your location. RideReady does use anonymous analytics and crash reporting to improve app quality.</p>
+                    <p>No personal data is collected. Your ride setups, gear items, checklist items, and ride history stay on your device, and in your private iCloud account when sync is on. Sync is on when you are signed in to iCloud, and you can turn it off for this device. When Return to Ready is on and you start a ride, RideReady saves that ride's start point on your device. A prompt when the phone is locked or the app is closed needs Always location. If iCloud sync is on, the start point syncs to your personal iCloud account along with your other app data. RideReady does not record your route, and the developer never receives your location. RideReady does use anonymous analytics and crash reporting to improve app quality.</p>
                 </section>
             </div>
         </div>
@@ -247,11 +247,12 @@
     <footer class="footer">
         <div class="footer-inner">
             <div class="footer-brand">
-                <img src="images/app-icon.png" alt="RideReady" width="40" height="40">
+                <img src="images/app-icon-80.webp" srcset="images/app-icon-72.webp 72w, images/app-icon-80.webp 80w" sizes="40px" alt="RideReady" width="40" height="40">
                 <span>RideReady</span>
             </div>
             <div class="footer-links">
                 <a href="index.html#features">Features</a>
+                <a href="index.html#pro">Pricing</a>
                 <a href="index.html#screenshots">Screenshots</a>
                 <a href="guides/">Guides</a>
                 <a href="faq.html">FAQ</a>
