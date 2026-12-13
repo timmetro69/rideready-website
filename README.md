@@ -5,7 +5,7 @@
 <h1 align="center">RideReady Website</h1>
 
 <p align="center">
-  Marketing website for <strong>RideReady</strong> — the iPhone app for the whole ride, before and after. Version 2.0 is coming soon.
+  Marketing website for <strong>RideReady</strong> — the iPhone app for the whole ride, before and after. Version 2.0 is out.
 </p>
 
 <p align="center">
