@@ -1,7 +1,34 @@
-/* RideReady Website — Interactions */
+/* RideReady Website — Interactions
+   Campaign hrefs already include pt=619956, so they work with JavaScript
+   off. This constant is the single provider token; on load it is written
+   into every campaign link. */
+
+const APP_STORE_PROVIDER_TOKEN = "619956";
 
 (function () {
     'use strict';
+
+    function applyAppStoreProviderToken() {
+        const token = APP_STORE_PROVIDER_TOKEN;
+        if (!token) return;
+
+        const encoded = encodeURIComponent(token);
+        const stamp = (value) => value.replace(/([?&])pt=[^&#]*/g, '$1pt=' + encoded);
+
+        document.querySelectorAll('a[href*="apps.apple.com/app/apple-store/"]').forEach((anchor) => {
+            const href = anchor.getAttribute('href');
+            if (!href) return;
+            const next = stamp(href);
+            if (next !== href) anchor.setAttribute('href', next);
+        });
+        document.querySelectorAll('script[type="application/ld+json"]').forEach((node) => {
+            if (!node.textContent || node.textContent.indexOf('apps.apple.com/app/apple-store/') === -1) return;
+            const next = stamp(node.textContent);
+            if (next !== node.textContent) node.textContent = next;
+        });
+    }
+
+    applyAppStoreProviderToken();
 
     // Nav scroll state
     const nav = document.getElementById('nav');
@@ -104,11 +131,33 @@
                 navigate();
             };
 
+            const isAppStore = href.indexOf('https://apps.apple.com/') === 0;
+            let remaining = isAppStore ? 2 : 1;
+            const onSent = () => {
+                remaining -= 1;
+                if (remaining <= 0) safeNavigate();
+            };
+
             window.gtag('event', 'cta_click', {
                 cta_type: ctaType,
                 location,
-                event_callback: safeNavigate
+                event_callback: onSent
             });
+
+            if (isAppStore) {
+                let placement = '';
+                try {
+                    placement = new URL(href).searchParams.get('ct') || '';
+                } catch (err) {
+                    placement = '';
+                }
+                window.gtag('event', 'app_store_click', {
+                    placement: placement,
+                    link_url: href,
+                    transport_type: 'beacon',
+                    event_callback: onSent
+                });
+            }
 
             window.setTimeout(safeNavigate, 150);
         });
