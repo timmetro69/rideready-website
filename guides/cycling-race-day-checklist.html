@@ -1,16 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-45SJ0Q6NY7"></script>
-    <script>
-     window.dataLayer = window.dataLayer || [];
-     function gtag(){dataLayer.push(arguments);}
-     gtag('js', new Date());
-
-     gtag('config', 'G-45SJ0Q6NY7');
-    </script>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+    <!-- style-src includes unsafe-inline because home page feature icons set the accent custom property with style attributes. Fonts are self-hosted, so font-src is self only. -->
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <!-- Google tag (gtag.js) -->
+    <script src="../gtag-init.js"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-45SJ0Q6NY7"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Race Day Cycling Checklist: Pack Before, Put Gear Away After — RideReady</title>
     <meta name="description" content="A race day checklist for kit, bottles, nutrition, tools, and timing, and for putting that kit away after so the next race starts ready.">
@@ -92,7 +89,7 @@
                 <a href="../support.html">Support</a>
                 <a class="app-store-badge" href="https://apps.apple.com/app/apple-store/id6760448667?pt=619956&amp;ct=site-race-nav&amp;mt=8" data-cta-type="app_store" data-cta-location="nav"><img src="../images/app-store-badge-white.svg" width="120" height="40" alt="Download on the App Store" decoding="async" fetchpriority="low"></a>
             </div>
-            <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+            <button class="nav-toggle" aria-label="Toggle menu">
                 <span></span><span></span><span></span>
             </button>
         </div>

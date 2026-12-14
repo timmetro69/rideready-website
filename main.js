@@ -78,13 +78,20 @@ const APP_STORE_PROVIDER_TOKEN = "619956";
         reveals.forEach((el) => el.classList.add('visible'));
     }
 
-    // Close mobile nav on link click
+    // Mobile nav: link clicks close it; the button toggles it.
     const navLinks = document.querySelector('.nav-links');
     if (navLinks) {
         navLinks.querySelectorAll('a').forEach((link) => {
             link.addEventListener('click', () => {
                 navLinks.classList.remove('open');
             });
+        });
+    }
+
+    const navToggle = document.querySelector('.nav-toggle');
+    if (navToggle) {
+        navToggle.addEventListener('click', () => {
+            document.querySelector('.nav-links').classList.toggle('open');
         });
     }
 
