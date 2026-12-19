@@ -1,4 +1,4 @@
-/* RideReady Website — Interactions
+/* RideReady Website: Interactions
    Campaign hrefs already include pt=619956, so they work with JavaScript
    off. This constant is the single provider token; on load it is written
    into every campaign link. */
@@ -29,6 +29,32 @@ const APP_STORE_PROVIDER_TOKEN = "619956";
     }
 
     applyAppStoreProviderToken();
+
+    function readAppStorePlacement(anchor, href, fallbackLocation) {
+        let placement = '';
+        try {
+            placement = new URL(href, window.location.href).searchParams.get('ct') || '';
+        } catch (err) {
+            placement = '';
+        }
+        if (!placement && href) {
+            const match = String(href).match(/[?&](?:amp;)?ct=([^&#]+)/);
+            if (match && match[1]) {
+                try {
+                    placement = decodeURIComponent(match[1]);
+                } catch (err) {
+                    placement = match[1];
+                }
+            }
+        }
+        if (!placement && anchor) {
+            placement = anchor.getAttribute('data-cta-location') || '';
+        }
+        if (!placement) {
+            placement = fallbackLocation || '';
+        }
+        return placement;
+    }
 
     // Nav scroll state
     const nav = document.getElementById('nav');
@@ -152,14 +178,8 @@ const APP_STORE_PROVIDER_TOKEN = "619956";
             });
 
             if (isAppStore) {
-                let placement = '';
-                try {
-                    placement = new URL(href).searchParams.get('ct') || '';
-                } catch (err) {
-                    placement = '';
-                }
                 window.gtag('event', 'app_store_click', {
-                    placement: placement,
+                    placement: readAppStorePlacement(this, href, location),
                     link_url: href,
                     transport_type: 'beacon',
                     event_callback: onSent
