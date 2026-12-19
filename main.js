@@ -28,7 +28,83 @@ const APP_STORE_PROVIDER_TOKEN = "619956";
         });
     }
 
+    function sanitizeCampaignToken(value) {
+        return String(value || '')
+            .toLowerCase()
+            .replace(/[^a-z0-9_-]+/g, '_')
+            .replace(/^[_-]+|[_-]+$/g, '')
+            .slice(0, 30)
+            .replace(/[_-]+$/g, '');
+    }
+
+    function readUtmBag() {
+        const params = new URLSearchParams(window.location.search);
+        const fromUrl = {
+            source: params.get('utm_source') || '',
+            medium: params.get('utm_medium') || '',
+            campaign: params.get('utm_campaign') || ''
+        };
+        if (fromUrl.source || fromUrl.medium || fromUrl.campaign) {
+            try {
+                sessionStorage.setItem('rr_utm', JSON.stringify(fromUrl));
+            } catch (err) {}
+            return fromUrl;
+        }
+        try {
+            const stored = sessionStorage.getItem('rr_utm');
+            if (!stored) return fromUrl;
+            const parsed = JSON.parse(stored);
+            if (!parsed || typeof parsed !== 'object') return fromUrl;
+            return {
+                source: typeof parsed.source === 'string' ? parsed.source : '',
+                medium: typeof parsed.medium === 'string' ? parsed.medium : '',
+                campaign: typeof parsed.campaign === 'string' ? parsed.campaign : ''
+            };
+        } catch (err) {
+            return fromUrl;
+        }
+    }
+
+    function deriveCampaignToken(utm) {
+        const source = sanitizeCampaignToken(utm.source);
+        const medium = sanitizeCampaignToken(utm.medium);
+        const campaign = sanitizeCampaignToken(utm.campaign);
+        let raw = '';
+        if (source && campaign) {
+            raw = (campaign.indexOf(source) === 0 || campaign.indexOf('_') !== -1)
+                ? campaign
+                : source + '_' + campaign;
+        } else if (campaign) {
+            raw = campaign;
+        } else if (source && medium) {
+            raw = source + '_' + medium;
+        } else if (source) {
+            raw = source;
+        }
+        return sanitizeCampaignToken(raw);
+    }
+
+    function stampCampaignToken(href, token) {
+        if (!href || !token) return href;
+        if (/[?&]ct=/.test(href)) {
+            return href.replace(/([?&])ct=[^&#]*/g, '$1ct=' + token);
+        }
+        return href + (href.indexOf('?') === -1 ? '?' : '&') + 'ct=' + token;
+    }
+
+    function applyAppStoreCampaignToken() {
+        const token = deriveCampaignToken(readUtmBag());
+        if (!token) return;
+        document.querySelectorAll('a[href*="apps.apple.com"]').forEach((anchor) => {
+            const href = anchor.getAttribute('href');
+            if (!href) return;
+            const next = stampCampaignToken(href, token);
+            if (next !== href) anchor.setAttribute('href', next);
+        });
+    }
+
     applyAppStoreProviderToken();
+    applyAppStoreCampaignToken();
 
     function readAppStorePlacement(anchor, href, fallbackLocation) {
         let placement = '';
