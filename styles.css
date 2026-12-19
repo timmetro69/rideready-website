@@ -15,7 +15,7 @@
 }
 
 /* ============================================
-   RideReady Website — Styles
+   RideReady Website: Styles
    Palette sampled from the 2.0 App Store frames:
    navy #141A32, orange #FC692B, teal #00B0D8.
    --orange-ink is the orange that stays AA on white.
@@ -1284,6 +1284,13 @@ section h2 {
     font-weight: 700;
     font-size: 0.92rem;
     line-height: 1.45;
+}
+
+.specs-note {
+    margin: 0 0 18px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
 }
 
 .duo {
