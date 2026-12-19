@@ -5,7 +5,7 @@
 <h1 align="center">RideReady Website</h1>
 
 <p align="center">
-  Marketing website for <strong>RideReady</strong> — the iPhone app for the whole ride, before and after. Version 2.0 is out.
+  Marketing website for <strong>RideReady</strong>, the iPhone app for the whole ride, before and after. Version 2.0 is out.
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 
 ### About
 
-This is the public-facing marketing website for the RideReady iOS app. It's a static site hosted on GitHub Pages — no frameworks, no build step.
+This is the public-facing marketing website for the RideReady iOS app. It's a static site hosted on GitHub Pages, with no frameworks and no build step.
 
 ### Pages
 
