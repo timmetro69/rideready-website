@@ -310,6 +310,27 @@ a {
     color: var(--text-tertiary);
 }
 
+.hero-android-link {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--text-on-dark-muted);
+}
+
+.hero-android-link a {
+    color: var(--text-on-dark);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.hero-android-link a:hover {
+    color: var(--orange);
+}
+
+.hero-android-link a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
 .hero-phone {
     display: flex;
     justify-content: center;
