@@ -218,6 +218,30 @@ const APP_STORE_PROVIDER_TOKEN = "619956";
             const location = this.getAttribute('data-cta-location');
 
             if (!href || !ctaType || !location) return;
+
+            // Hash jumps are smooth-scrolled first, which sets defaultPrevented.
+            // Record the hero Android waitlist jump here so cta_click still fires.
+            if (href.charAt(0) === '#' && ctaType === 'android_waitlist_anchor') {
+                if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                if (typeof window.gtag === 'function') {
+                    window.gtag('event', 'cta_click', {
+                        cta_type: ctaType,
+                        location,
+                        transport_type: 'beacon'
+                    });
+                }
+                const target = document.querySelector(href);
+                if (target) {
+                    if (!target.hasAttribute('tabindex')) {
+                        target.setAttribute('tabindex', '-1');
+                    }
+                    try {
+                        target.focus({ preventScroll: true });
+                    } catch (err) {}
+                }
+                return;
+            }
+
             if (e.defaultPrevented) return;
             if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 
