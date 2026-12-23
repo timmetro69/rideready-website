@@ -241,7 +241,10 @@ const APP_STORE_PROVIDER_TOKEN = "619956";
             };
 
             const isAppStore = href.indexOf('https://apps.apple.com/') === 0;
-            let remaining = isAppStore ? 2 : 1;
+            const isAndroidWaitlist = ctaType === 'android_waitlist';
+            let remaining = 1;
+            if (isAppStore) remaining += 1;
+            if (isAndroidWaitlist) remaining += 1;
             const onSent = () => {
                 remaining -= 1;
                 if (remaining <= 0) safeNavigate();
@@ -257,6 +260,15 @@ const APP_STORE_PROVIDER_TOKEN = "619956";
                 window.gtag('event', 'app_store_click', {
                     placement: readAppStorePlacement(this, href, location),
                     link_url: href,
+                    transport_type: 'beacon',
+                    event_callback: onSent
+                });
+            }
+
+            if (isAndroidWaitlist) {
+                window.gtag('event', 'android_waitlist_click', {
+                    location,
+                    method: 'mailto',
                     transport_type: 'beacon',
                     event_callback: onSent
                 });
