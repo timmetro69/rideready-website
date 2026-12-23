@@ -220,6 +220,26 @@ const APP_STORE_PROVIDER_TOKEN = "619956";
             if (!href || !ctaType || !location) return;
             if (e.defaultPrevented) return;
             if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+            if (this.target === '_blank') {
+                if (typeof window.gtag !== 'function') return;
+
+                window.gtag('event', 'cta_click', {
+                    cta_type: ctaType,
+                    location,
+                    transport_type: 'beacon'
+                });
+
+                if (ctaType === 'android_waitlist') {
+                    window.gtag('event', 'android_waitlist_click', {
+                        location,
+                        method: 'google_form',
+                        transport_type: 'beacon'
+                    });
+                }
+                return;
+            }
+
             if (this.target && this.target !== '_self') return;
 
             e.preventDefault();
@@ -268,7 +288,7 @@ const APP_STORE_PROVIDER_TOKEN = "619956";
             if (isAndroidWaitlist) {
                 window.gtag('event', 'android_waitlist_click', {
                     location,
-                    method: 'mailto',
+                    method: 'google_form',
                     transport_type: 'beacon',
                     event_callback: onSent
                 });
