@@ -220,6 +220,26 @@ const APP_STORE_PROVIDER_TOKEN = "619956";
             if (!href || !ctaType || !location) return;
             if (e.defaultPrevented) return;
             if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
+            if (this.target === '_blank') {
+                if (typeof window.gtag !== 'function') return;
+
+                window.gtag('event', 'cta_click', {
+                    cta_type: ctaType,
+                    location,
+                    transport_type: 'beacon'
+                });
+
+                if (ctaType === 'android_waitlist') {
+                    window.gtag('event', 'android_waitlist_click', {
+                        location,
+                        method: 'google_form',
+                        transport_type: 'beacon'
+                    });
+                }
+                return;
+            }
+
             if (this.target && this.target !== '_self') return;
 
             e.preventDefault();
@@ -241,7 +261,10 @@ const APP_STORE_PROVIDER_TOKEN = "619956";
             };
 
             const isAppStore = href.indexOf('https://apps.apple.com/') === 0;
-            let remaining = isAppStore ? 2 : 1;
+            const isAndroidWaitlist = ctaType === 'android_waitlist';
+            let remaining = 1;
+            if (isAppStore) remaining += 1;
+            if (isAndroidWaitlist) remaining += 1;
             const onSent = () => {
                 remaining -= 1;
                 if (remaining <= 0) safeNavigate();
@@ -257,6 +280,15 @@ const APP_STORE_PROVIDER_TOKEN = "619956";
                 window.gtag('event', 'app_store_click', {
                     placement: readAppStorePlacement(this, href, location),
                     link_url: href,
+                    transport_type: 'beacon',
+                    event_callback: onSent
+                });
+            }
+
+            if (isAndroidWaitlist) {
+                window.gtag('event', 'android_waitlist_click', {
+                    location,
+                    method: 'google_form',
                     transport_type: 'beacon',
                     event_callback: onSent
                 });
