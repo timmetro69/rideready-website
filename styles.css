@@ -790,6 +790,61 @@ section h2 {
     margin-top: 8px;
 }
 
+.article-table-wrap {
+    margin: 24px 0;
+    overflow-x: auto;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    box-shadow: var(--shadow-sm);
+}
+
+.article-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 0.97rem;
+    line-height: 1.6;
+}
+
+.article-table caption {
+    caption-side: top;
+    text-align: left;
+    padding: 14px 16px 6px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.article-table th,
+.article-table td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: top;
+    border-top: 1px solid var(--line);
+    color: var(--text-secondary);
+}
+
+.article-table thead th {
+    background: var(--soft);
+    color: var(--text);
+    font-weight: 700;
+}
+
+.article-table tbody th {
+    color: var(--text);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.article-content .guide-faq {
+    margin-top: 34px;
+}
+
+.article-content .guide-faq .faq-item h3 {
+    font-size: 1.05rem;
+    margin: 0 0 10px;
+}
+
 /* ---- Pro ---- */
 
 .pro {
