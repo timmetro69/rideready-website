@@ -1,0 +1,15 @@
+name: Analytics placement check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  check-placement:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require placement on cta_click and android_waitlist_click
+        run: python3 scripts/check-analytics-placement.py main.js
