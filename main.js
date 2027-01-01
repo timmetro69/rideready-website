@@ -216,6 +216,10 @@ const APP_STORE_PROVIDER_TOKEN = "619956";
             const href = this.getAttribute('href');
             const ctaType = this.getAttribute('data-cta-type');
             const location = this.getAttribute('data-cta-location');
+            const isAppStore = href && href.indexOf('https://apps.apple.com/') === 0;
+            const placement = isAppStore
+                ? readAppStorePlacement(this, href, location)
+                : (this.getAttribute('data-cta-location') || '');
 
             if (!href || !ctaType || !location) return;
 
@@ -227,6 +231,7 @@ const APP_STORE_PROVIDER_TOKEN = "619956";
                     window.gtag('event', 'cta_click', {
                         cta_type: ctaType,
                         location,
+                        placement,
                         transport_type: 'beacon'
                     });
                 }
@@ -251,12 +256,14 @@ const APP_STORE_PROVIDER_TOKEN = "619956";
                 window.gtag('event', 'cta_click', {
                     cta_type: ctaType,
                     location,
+                    placement,
                     transport_type: 'beacon'
                 });
 
                 if (ctaType === 'android_waitlist') {
                     window.gtag('event', 'android_waitlist_click', {
                         location,
+                        placement,
                         method: 'google_form',
                         transport_type: 'beacon'
                     });
@@ -284,7 +291,6 @@ const APP_STORE_PROVIDER_TOKEN = "619956";
                 navigate();
             };
 
-            const isAppStore = href.indexOf('https://apps.apple.com/') === 0;
             const isAndroidWaitlist = ctaType === 'android_waitlist';
             let remaining = 1;
             if (isAppStore) remaining += 1;
@@ -297,6 +303,7 @@ const APP_STORE_PROVIDER_TOKEN = "619956";
             window.gtag('event', 'cta_click', {
                 cta_type: ctaType,
                 location,
+                placement,
                 event_callback: onSent
             });
 
@@ -312,6 +319,7 @@ const APP_STORE_PROVIDER_TOKEN = "619956";
             if (isAndroidWaitlist) {
                 window.gtag('event', 'android_waitlist_click', {
                     location,
+                    placement,
                     method: 'google_form',
                     transport_type: 'beacon',
                     event_callback: onSent
